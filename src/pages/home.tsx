@@ -72,7 +72,6 @@ const Home = () => (
       <ul className="space-y-1.5">
         {/* Oldest first, like a timeline. */}
         {[...experience].reverse().map(({ role, company, note, period }) => {
-          const year = period.match(/\d{4}/)?.[0] ?? period
           return (
             <TextRow
               key={period}
