@@ -68,7 +68,7 @@
     --secondary: oklch(0.97 0 0);
     --secondary-foreground: oklch(0.205 0 0);
     --muted: oklch(0.97 0 0);
-    --muted-foreground: oklch(0.556 0 0);
+    --muted-foreground: oklch(0.42 0 0);
     --accent: oklch(0.97 0 0);
     --accent-foreground: oklch(0.205 0 0);
     --destructive: oklch(0.577 0.245 27.325);
@@ -142,4 +142,121 @@
   ::selection {
     @apply bg-highlight text-highlight-foreground;
     }
+}
+
+/* Site-wide background: a faint blueprint grid, two soft glows and a few "deploys" travelling along the grid lines. */
+.app-bg {
+  --bg-line: color-mix(in oklch, var(--foreground) 4.5%, transparent);
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.app-bg-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, var(--bg-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--bg-line) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse 90% 80% at 50% 0%, #000 0%, transparent 100%);
+}
+
+.app-bg-glow {
+  position: absolute;
+  width: min(70vw, 640px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+}
+
+.app-bg-glow-a {
+  top: -18%;
+  left: -10%;
+  background: radial-gradient(closest-side, color-mix(in oklch, var(--highlight) 13%, transparent), transparent);
+}
+
+.app-bg-glow-b {
+  right: -15%;
+  bottom: -20%;
+  background: radial-gradient(closest-side, color-mix(in oklch, oklch(0.62 0.2 285) 11%, transparent), transparent);
+}
+
+/* Dark mode: same wide glows, but with an eased falloff so the circles blend in without visible rings. */
+.dark .app-bg-glow-a {
+  background: radial-gradient(closest-side, color-mix(in oklch, var(--highlight) calc(16% * 1.0), transparent) 0%, color-mix(in oklch, var(--highlight) calc(16% * 0.872), transparent) 10%, color-mix(in oklch, var(--highlight) calc(16% * 0.748), transparent) 20%, color-mix(in oklch, var(--highlight) calc(16% * 0.629), transparent) 30%, color-mix(in oklch, var(--highlight) calc(16% * 0.515), transparent) 40%, color-mix(in oklch, var(--highlight) calc(16% * 0.406), transparent) 50%, color-mix(in oklch, var(--highlight) calc(16% * 0.304), transparent) 60%, color-mix(in oklch, var(--highlight) calc(16% * 0.209), transparent) 70%, color-mix(in oklch, var(--highlight) calc(16% * 0.123), transparent) 80%, color-mix(in oklch, var(--highlight) calc(16% * 0.05), transparent) 90%, color-mix(in oklch, var(--highlight) calc(16% * 0), transparent) 100%);
+}
+
+.dark .app-bg-glow-b {
+  background: radial-gradient(closest-side, color-mix(in oklch, oklch(0.62 0.2 285) calc(24% * 1.0), transparent) 0%, color-mix(in oklch, oklch(0.62 0.2 285) calc(24% * 0.872), transparent) 10%, color-mix(in oklch, oklch(0.62 0.2 285) calc(24% * 0.748), transparent) 20%, color-mix(in oklch, oklch(0.62 0.2 285) calc(24% * 0.629), transparent) 30%, color-mix(in oklch, oklch(0.62 0.2 285) calc(24% * 0.515), transparent) 40%, color-mix(in oklch, oklch(0.62 0.2 285) calc(24% * 0.406), transparent) 50%, color-mix(in oklch, oklch(0.62 0.2 285) calc(24% * 0.304), transparent) 60%, color-mix(in oklch, oklch(0.62 0.2 285) calc(24% * 0.209), transparent) 70%, color-mix(in oklch, oklch(0.62 0.2 285) calc(24% * 0.123), transparent) 80%, color-mix(in oklch, oklch(0.62 0.2 285) calc(24% * 0.05), transparent) 90%, color-mix(in oklch, oklch(0.62 0.2 285) calc(24% * 0), transparent) 100%);
+}
+
+.app-bg-packets {
+  position: absolute;
+  inset: 0;
+  -webkit-mask-image: linear-gradient(to right, #000 0, #000 calc(50% - 400px), transparent calc(50% - 340px), transparent calc(50% + 340px), #000 calc(50% + 400px), #000 100%);
+  mask-image: linear-gradient(to right, #000 0, #000 calc(50% - 400px), transparent calc(50% - 340px), transparent calc(50% + 340px), #000 calc(50% + 400px), #000 100%);
+}
+
+@media (max-width: 900px) {
+  .app-bg-packets {
+    display: none;
+  }
+}
+
+.app-bg-packet {
+  position: absolute;
+  left: 0;
+  height: 2px;
+  width: 140px;
+  border-radius: 999px;
+  color: var(--highlight);
+  background: linear-gradient(to right, transparent, currentColor);
+  opacity: 0.7;
+  transform: translateX(-30vw);
+}
+
+.dark .app-bg-packet {
+  opacity: 0.5;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .app-bg-glow-a {
+    animation: bg-drift-a 38s ease-in-out infinite alternate;
+  }
+  .app-bg-glow-b {
+    animation: bg-drift-b 46s ease-in-out infinite alternate;
+  }
+  .app-bg-packet {
+    animation:
+      bg-packet linear infinite,
+      bg-packet-color linear infinite;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app-bg-packet {
+    display: none;
+  }
+}
+
+/* Same duration as the travel, so the colour follows position: yellow on the left, purple once it reaches the right. */
+@keyframes bg-packet-color {
+  0%, 35% { color: var(--highlight); }
+  48% { color: oklch(0.7 0.2 15); }
+  62%, 100% { color: oklch(0.62 0.2 285); }
+}
+
+@keyframes bg-packet {
+  from { transform: translateX(-30vw); }
+  to { transform: translateX(130vw); }
+}
+
+@keyframes bg-drift-a {
+  to { transform: translate(14vw, 10vh); }
+}
+
+@keyframes bg-drift-b {
+  to { transform: translate(-12vw, -12vh); }
 }

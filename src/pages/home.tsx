@@ -1,113 +1,130 @@
-import { ChevronRight } from "lucide-react"
+import { ArrowUpRight, ChevronRight, Download } from "lucide-react"
+import { Link } from "react-router"
 
-import { buttonVariants } from "@/components/ui/button"
-import { experience, languages, skills } from "@/content/cv"
-import { cn } from "@/lib/utils"
 import AppShell from "@/components/app-shell"
-import PageSection from "@/components/page-section"
-import TextRow from "@/components/text-row"
+import { Section } from "@/components/page"
+import ProjectCard from "@/components/project-card"
+import { buttonVariants } from "@/components/ui/button"
+import { cvUrl, focus } from "@/content/cv"
+import { email } from "@/content/links"
+import { ptm } from "@/content/projects"
+import { usePageMeta } from "@/lib/use-page-meta"
+import { cn } from "@/lib/utils"
 
-import { education } from "@/content/resume"
+// Set this to a path in public/ (e.g. "/me.jpg") to show a photo next to the name. With none, nothing is shown.
+const photo: string | undefined = undefined
 
-// Shows the photo once there is one (e.g. src="/me.jpg" from public/); until then, a placeholder.
-const Avatar = ({ src }: { src?: string }) =>
-  src ? (
-    <img
-      src={src}
-      alt="Prawish Biharie"
-      className="size-24 rounded-full object-cover ring-2 ring-border sm:size-28"
-    />
-  ) : (
-    <div
-      role="img"
-      aria-label="Photo of Prawish Biharie, coming soon"
-      className="grid size-24 place-items-center rounded-full bg-[repeating-linear-gradient(135deg,transparent_0_9px,var(--border)_9px_10px)] text-xs text-muted-foreground ring-2 ring-border sm:size-28"
-    >
-      Photo
-    </div>
+const Home = () => {
+  usePageMeta(
+    null,
+    "Prawish Biharie is a platform engineer in Suriname focused on GitOps, CI/CD, Kubernetes and the hosting and deployment of applications."
   )
 
-const Home = () => (
-  <AppShell>
-    <p className="mb-8 rounded-lg bg-foreground/5 p-3 text-center">
-      Hello, I’m a full stack software engineer based in Suriname!
-    </p>
-
-    <div className="sm:flex sm:items-center sm:justify-between sm:gap-6">
-      <div>
-        <h1 className="font-heading text-4xl font-bold tracking-[-0.02em]">
-          Prawish Biharie
-        </h1>
-        <p className="mt-1 text-muted-foreground">
-          Digital Enthousiast · Full Stack Software Engineer
-        </p>
+  return (
+    <AppShell>
+      <div className="sm:flex sm:items-center sm:justify-between sm:gap-6">
+        <div>
+          <h1 className="font-heading text-4xl font-bold tracking-[-0.02em] sm:text-5xl">
+            Prawish Biharie
+          </h1>
+          <p className="mt-2 text-lg text-pretty text-muted-foreground">
+            Platform engineer: GitOps, CI/CD and Kubernetes. I get applications
+            from commit to production and keep them running.
+          </p>
+        </div>
+        {photo && (
+          <img
+            src={photo}
+            alt="Prawish Biharie"
+            className="mt-6 size-24 shrink-0 rounded-full object-cover ring-2 ring-border sm:mt-0 sm:size-28"
+          />
+        )}
       </div>
-      <div className="mt-6 flex justify-center sm:mt-0 sm:shrink-0">
-        <Avatar />
-      </div>
-    </div>
 
-    <PageSection title="About">
-      <p className="text-justify indent-4 leading-relaxed hyphens-auto">
-        Engineer moving back into full stack software development, bringing an
-        Electrical Engineering foundation and two years of hands-on enterprise
-        systems work. I build with TypeScript and React, work comfortably with
-        PostgreSQL and MariaDB, and understand the infrastructure my code runs
-        on: networks, firewalls, virtualization and identity. I want to build
-        reliable web applications end to end, from the database to the
-        interface.
-      </p>
-      <div className="mt-6 text-center">
-        <a
-          href="/works"
-          className={cn(buttonVariants({ variant: "highlight", size: "pill" }))}
+      <div className="mt-8 flex flex-wrap gap-2">
+        <Link
+          to="/works"
+          className={cn(
+            buttonVariants({ variant: "highlight", size: "pill" }),
+            "max-sm:w-full"
+          )}
         >
-          My portfolio
+          See my work
           <ChevronRight className="transition-transform duration-500 ease-spring group-hover/button:translate-x-0.5" />
+        </Link>
+        <a
+          href={`mailto:${email}`}
+          className={cn(
+            buttonVariants({ variant: "outline", size: "pill" }),
+            "max-sm:w-full"
+          )}
+        >
+          Email me
+          <ArrowUpRight className="transition-transform duration-500 ease-spring group-hover/button:translate-x-0.5 group-hover/button:-translate-y-0.5" />
         </a>
+        {cvUrl && (
+          <a
+            href={cvUrl}
+            download
+            className={cn(
+              buttonVariants({ variant: "ghost", size: "pill" }),
+              "max-sm:w-full"
+            )}
+          >
+            <Download />
+            Download CV
+          </a>
+        )}
       </div>
-    </PageSection>
 
-    <PageSection title="Experience">
-      <ul className="space-y-1.5">
-        {/* Oldest first, like a timeline. */}
-        {[...experience].reverse().map(({ role, company, note, period }) => {
-          return (
-            <TextRow
-              key={period}
-              label={period}
+      <Section title="About" className="mt-14">
+        <p className="leading-relaxed text-pretty sm:text-justify sm:indent-4 sm:hyphens-auto">
+          I help applications reach production and stay there. My focus is
+          GitOps, CI/CD and Kubernetes: declarative infrastructure, automated
+          pipelines and repeatable deployments. Day to day I host and deploy
+          enterprise applications for clients in energy, utilities and
+          government in Suriname, and I run the networks, reverse proxies and
+          identity they sit behind.
+        </p>
+        <p className="mt-3 leading-relaxed text-pretty sm:text-justify sm:indent-4 sm:hyphens-auto">
+          I also build web applications myself, in TypeScript, React and
+          PostgreSQL, so I know both sides of a deploy: what the developer ships
+          and what the platform needs in order to run it.
+        </p>
+        <p className="mt-4">
+          <Link
+            to="/experience"
+            className="inline-flex items-center gap-1 text-sm font-medium underline decoration-foreground/25 decoration-2 underline-offset-4 transition-colors hover:decoration-highlight"
+          >
+            Experience, skills and education
+            <ChevronRight className="size-4" />
+          </Link>
+        </p>
+      </Section>
+
+      <Section title="What I focus on">
+        <ul className="grid gap-3 sm:grid-cols-2">
+          {focus.map(({ title, description }) => (
+            <li
+              key={title}
+              className="rounded-2xl bg-card p-5 ring-1 ring-border"
             >
-              {role} at {company}
-              {note && ` (${note})`}
-            </TextRow>
-          )
-        })}
-      </ul>
-    </PageSection>
+              <h3 className="font-heading text-lg font-semibold tracking-tight">
+                {title}
+              </h3>
+              <p className="mt-1 text-sm/relaxed text-muted-foreground">
+                {description}
+              </p>
+            </li>
+          ))}
+        </ul>
+      </Section>
 
-    <PageSection title="Skills">
-      <ul className="space-y-1.5">
-        {skills.map(([area, items]) => (
-          <TextRow key={area} label={area}>
-            {items.join(", ")}
-          </TextRow>
-        ))}
-        <TextRow label="Languages">{languages.join(", ")}</TextRow>
-      </ul>
-    </PageSection>
-
-    <PageSection title="Education & Certifications">
-      <ul>
-        {education.map((item, key) => {
-          return (
-            <TextRow key={key} label={item.degree}>
-              {item.school}
-            </TextRow>
-          )
-        })}
-      </ul>
-    </PageSection>
-  </AppShell>
-)
+      <Section title="Featured project">
+        <ProjectCard item={ptm} />
+      </Section>
+    </AppShell>
+  )
+}
 
 export default Home

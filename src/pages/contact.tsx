@@ -7,6 +7,7 @@ import WebLinks from "@/components/web-links"
 import { email } from "@/content/links"
 import { cn } from "@/lib/utils"
 import AppShell from "@/components/app-shell"
+import { usePageMeta } from "@/lib/use-page-meta"
 
 const pop =
   "animate-in duration-500 ease-spring zoom-in-50 fade-in motion-reduce:animate-none"
@@ -78,15 +79,21 @@ const EmailBlock = () => {
   )
 }
 
-const Contact = () => (
+const Contact = () => {
+  usePageMeta(
+    "Contact",
+    "Get in touch with Prawish Biharie about platform, GitOps, CI/CD, Kubernetes and deployment work."
+  )
+
+  return (
   <AppShell>
     {/* The navbar already says this is Contact, so the page opens with the question instead. */}
     <div className="text-center">
       <h1 className="mx-auto max-w-lg font-heading text-2xl font-semibold tracking-tight text-balance sm:text-3xl">
-        Hiring for a full-stack role, or curious about something I’ve built?
+        Hiring for a platform or DevOps role, or want to talk deployments?
       </h1>
       <p className="mt-3 text-pretty text-muted-foreground">
-        My inbox is open, and email is the fastest way to reach me.
+        My inbox is open, and email is the fastest way to reach me. I’m based in Suriname (UTC−3).
       </p>
       <EmailBlock />
     </div>
@@ -95,6 +102,7 @@ const Contact = () => (
       <WebLinks />
     </Section>
   </AppShell>
-)
+  )
+}
 
 export default Contact

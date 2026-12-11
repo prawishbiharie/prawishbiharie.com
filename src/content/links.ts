@@ -2,7 +2,7 @@ import { GitHubIcon, LinkedInIcon } from "@/components/brand-icons"
 
 export const email = "info@prawishbiharie.com"
 
-// TODO: these handles are guessed from the domain name. Confirm them before deploying.
+// The GitHub handle is confirmed. TODO: confirm the LinkedIn handle, it is guessed from the domain name.
 export const profiles = [
   {
     href: "https://github.com/prawishbiharie",
