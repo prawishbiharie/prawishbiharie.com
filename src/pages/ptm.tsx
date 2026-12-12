@@ -65,6 +65,54 @@ const Ptm = () => {
         </div>
       </Section>
 
+      <Section title="Screenshots">
+        <figure>
+          <img
+            src="/work/ptm-board.webp"
+            alt="PTM board view of a website relaunch project, with tasks in To do, In progress and Done columns"
+            width={1600}
+            height={1000}
+            loading="lazy"
+            className="w-full rounded-xl ring-1 ring-border"
+          />
+          <figcaption className="mt-2 text-sm text-muted-foreground">
+            The board view, with labels, phases, priorities and due dates on
+            every card.
+          </figcaption>
+        </figure>
+        <div className="mt-6 grid gap-6 sm:grid-cols-2">
+          <figure>
+            <img
+              src="/work/ptm-calendar.webp"
+              alt="PTM calendar view showing a month of tasks by due date"
+              width={1600}
+              height={1000}
+              loading="lazy"
+              className="w-full rounded-xl ring-1 ring-border"
+            />
+            <figcaption className="mt-2 text-sm text-muted-foreground">
+              The calendar, where tasks can be dragged to a new date.
+            </figcaption>
+          </figure>
+          <figure>
+            <img
+              src="/work/ptm-task.webp"
+              alt="PTM task panel with a description, labels, a comment and fields for status, assignee, date and priority"
+              width={1600}
+              height={1000}
+              loading="lazy"
+              className="w-full rounded-xl ring-1 ring-border"
+            />
+            <figcaption className="mt-2 text-sm text-muted-foreground">
+              A task, with rich text, comments and its full set of fields.
+            </figcaption>
+          </figure>
+        </div>
+        <p className="mt-3 text-sm text-muted-foreground">
+          All screenshots use sample data.
+        </p>
+      </Section>
+
       <Section title="What it does">
         <ul className="list-disc space-y-1.5 pl-5 leading-relaxed marker:text-muted-foreground">
           <li>

@@ -2,7 +2,7 @@ export type Item = {
   title: string
   context: string
   description: string
-  // Drop an image in public/work/ and set this (e.g. "/work/ptm.webp") to show a screenshot. With none, no image is shown.
+  // Drop an image in public/work/ and set this (e.g. "/work/ptm-board.webp") to show a screenshot. With none, no image is shown.
   image?: string
   // An internal page (e.g. "/works/ptm") or an external URL. Without one, the card is not a link.
   href?: string
@@ -32,7 +32,7 @@ export const ptm: Item = {
   description:
     "Project & Task Management for teams, and just as good for one person: workspaces, projects, list and board views, quick-add and real-time updates. Ships as a single container.",
   href: "/works/ptm",
-  image: "/work/ptm.webp",
+  image: "/work/ptm-board.webp",
   featured: true,
 }
 
