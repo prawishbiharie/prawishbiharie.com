@@ -30,7 +30,7 @@ export const ptm: Item = {
   title: "PTM",
   context: "Personal · Next.js, TypeScript, Tailwind CSS, PostgreSQL",
   description:
-    "Project & Task Management for teams, and just as good for one person: workspaces, projects, list and board views, quick-add and real-time updates. Ships as a single container.",
+    "Project & Task Management for teams, and just as good for one person: workspaces, projects with phases and templates, list, board and calendar views, quick-add, two-factor sign-in and real-time updates. Ships as a single container.",
   href: "/works/ptm",
   image: "/work/ptm.webp",
   featured: true,

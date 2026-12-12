@@ -89,6 +89,7 @@ The site is a static build, deployed on Coolify with the Railpack builder and se
 
 - **Build:** `npm run build`, output in `dist/`.
 - **Routing:** pages are routed in the browser, so the server must fall back to `index.html` for unknown paths. Caddy's `try_files` does this in the default Railpack static setup.
+- **SEO files:** the build writes `sitemap.xml` (with `lastmod` taken from git history, left out when there is none) and a static `works/ptm/index.html` carrying the PTM link preview, because social crawlers do not run JavaScript. Both come from `vite.config.ts`. To give another page its own preview, add it to `previews` there.
 - **Failures:** a failed type-check fails the Coolify build, which is why `npm run build` is worth running before you push.
 
 ## Notes

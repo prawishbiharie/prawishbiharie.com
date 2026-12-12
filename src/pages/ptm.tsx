@@ -5,6 +5,7 @@ import AppShell from "@/components/app-shell"
 import Architecture from "@/components/architecture"
 import { Chip, Section } from "@/components/page"
 import { buttonVariants } from "@/components/ui/button"
+import { ptmMeta } from "@/content/seo"
 import { usePageMeta } from "@/lib/use-page-meta"
 import { cn } from "@/lib/utils"
 
@@ -21,10 +22,7 @@ const stack: [string, string][] = [
 ]
 
 const Ptm = () => {
-  usePageMeta(
-    "PTM case study",
-    "PTM is a Project & Task Management app for teams, built with Next.js and PostgreSQL with real-time updates, and shipped as a single container."
-  )
+  usePageMeta(ptmMeta.title, ptmMeta.description)
 
   return (
     <AppShell>
