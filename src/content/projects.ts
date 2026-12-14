@@ -39,6 +39,14 @@ export const ptm: Item = {
 export const projects: Item[] = [
   ptm,
   {
+    title: "Cloud Hosting",
+    context: "Personal · Coolify, NetBird, Docker, Linux",
+    description:
+      "My own hosting platform: Coolify managing three VPS, with a private control plane behind NetBird ZTNA, a public worker for public apps and a private worker for private apps.",
+    href: "/works/cloud-hosting",
+    image: "/work/cloud-hosting-card.svg",
+  },
+  {
     title: "prawishbiharie.com",
     context: "Personal · React, TypeScript, Tailwind CSS, Vite",
     description:

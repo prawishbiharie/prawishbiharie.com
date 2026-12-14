@@ -8,6 +8,7 @@ import Home from "./pages/home.tsx"
 import Works from "./pages/works.tsx"
 import Contact from "./pages/contact.tsx"
 import Experience from "./pages/experience.tsx"
+import CloudHosting from "./pages/cloud-hosting.tsx"
 import Ptm from "./pages/ptm.tsx"
 import Site from "./pages/site.tsx"
 import Typetocode from "./pages/typetocode.tsx"
@@ -27,6 +28,7 @@ createRoot(document.getElementById("root")!).render(
           <Route path="/about" element={<Navigate to="/experience" replace />} />
         <Route path="/works" element={<Works />} />
           <Route path="/works/ptm" element={<Ptm />} />
+          <Route path="/works/cloud-hosting" element={<CloudHosting />} />
           <Route path="/works/site" element={<Site />} />
           <Route path="/works/typetocode" element={<Typetocode />} />
         <Route path="/contact" element={<Contact />} />

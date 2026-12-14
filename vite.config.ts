@@ -16,6 +16,7 @@ const pages: { path: string; sources: string[] }[] = [
   { path: "/experience", sources: ["src/pages/experience.tsx", "src/content/cv.ts"] },
   { path: "/works", sources: ["src/pages/works.tsx", "src/content/projects.ts"] },
   { path: "/works/ptm", sources: ["src/pages/ptm.tsx", "src/components/architecture.tsx", "src/content/seo.ts"] },
+  { path: "/works/cloud-hosting", sources: ["src/pages/cloud-hosting.tsx", "src/content/seo.ts"] },
   { path: "/works/site", sources: ["src/pages/site.tsx"] },
   { path: "/works/typetocode", sources: ["src/pages/typetocode.tsx"] },
   { path: "/contact", sources: ["src/pages/contact.tsx", "src/content/links.ts"] },
