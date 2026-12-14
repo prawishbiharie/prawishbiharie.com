@@ -33,19 +33,22 @@ export const ptm: Item = {
     "Project & Task Management for teams, and just as good for one person: workspaces, projects with phases and templates, list, board and calendar views, quick-add, two-factor sign-in and real-time updates. Ships as a single container.",
   href: "/works/ptm",
   image: "/work/ptm.webp",
+}
+
+// The project shown on the Home page and across the full width of Works.
+export const cloudHosting: Item = {
+  title: "Cloud Hosting",
+  context: "Personal · Coolify, NetBird, Docker, Linux",
+  description:
+    "My own hosting platform: Coolify managing three VPS, with a private control plane behind NetBird ZTNA, a public worker for public apps and a private worker for private apps.",
+  href: "/works/cloud-hosting",
+  image: "/work/cloud-hosting-card.svg",
   featured: true,
 }
 
 export const projects: Item[] = [
+  cloudHosting,
   ptm,
-  {
-    title: "Cloud Hosting",
-    context: "Personal · Coolify, NetBird, Docker, Linux",
-    description:
-      "My own hosting platform: Coolify managing three VPS, with a private control plane behind NetBird ZTNA, a public worker for public apps and a private worker for private apps.",
-    href: "/works/cloud-hosting",
-    image: "/work/cloud-hosting-card.svg",
-  },
   {
     title: "prawishbiharie.com",
     context: "Personal · React, TypeScript, Tailwind CSS, Vite",

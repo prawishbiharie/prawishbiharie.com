@@ -12,7 +12,7 @@
 - **Home** (`/`): a short introduction, what I focus on, and the featured project.
 - **Experience** (`/experience`): roles with what I actually did in them, skills grouped by area, education and languages. The old `/about` address redirects here.
 - **Works** (`/works`): professional work and personal projects as cards.
-- **Case studies** (`/works/ptm`, `/works/site`, `/works/typetocode`): one page per personal project. PTM, my Project & Task Management app, has an architecture diagram and the deployment trade-offs. Professional work is listed on Works without detail.
+- **Case studies** (`/works/cloud-hosting`, `/works/ptm`, `/works/site`, `/works/typetocode`): one page per personal project. Cloud Hosting, my multi-server Coolify platform, is the featured project and has diagrams of the network, the request paths and deployments. PTM, my Project & Task Management app, has an architecture diagram and the deployment trade-offs. Professional work is listed on Works without detail.
 - **Contact** (`/contact`) and a friendly 404 page.
 
 **Details**

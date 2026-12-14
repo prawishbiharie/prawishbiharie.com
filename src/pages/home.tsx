@@ -7,7 +7,7 @@ import ProjectCard from "@/components/project-card"
 import { buttonVariants } from "@/components/ui/button"
 import { cvUrl, focus } from "@/content/cv"
 import { email } from "@/content/links"
-import { ptm } from "@/content/projects"
+import { cloudHosting } from "@/content/projects"
 import { usePageMeta } from "@/lib/use-page-meta"
 import { cn } from "@/lib/utils"
 
@@ -121,7 +121,7 @@ const Home = () => {
       </Section>
 
       <Section title="Featured project">
-        <ProjectCard item={ptm} />
+        <ProjectCard item={cloudHosting} />
       </Section>
     </AppShell>
   )
